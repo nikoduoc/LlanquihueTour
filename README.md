@@ -1,12 +1,12 @@
-# LlanquihueTour
+# LlanquihueTourApp
 
-Sistema de gestión de personas para la agencia de turismo **Llanquihue Tour**, ubicada en la comuna de Llanquihue, Región de Los Lagos. El proyecto modela de forma orientada a objetos las distintas entidades que participan en el ecosistema de la agencia: clientes, guías turísticos, proveedores y empleados, unificándolas bajo una estructura común y reutilizable.
+Aplicacion Java para la agencia de turismo **Llanquihue Tour**. El proyecto carga datos de tours desde un archivo `.txt`, crea objetos `Tour`, los almacena en un `ArrayList`, recorre la coleccion completa y filtra resultados segun condiciones de negocio.
 
 ---
 
-## Propósito
+## Proposito
 
-Reemplazar la gestión manual de registros por un modelo de clases que centralice la información de todas las personas relacionadas con la agencia, aplicando encapsulamiento, composición y herencia como base para futuras expansiones del sistema.
+Cumplir la actividad de Semana 4: construir una lista de objetos desde archivo, usando lectura linea por linea, separacion de datos con `split(";")`, creacion de objetos, almacenamiento dinamico en `ArrayList`, recorrido y filtrado.
 
 ---
 
@@ -15,26 +15,44 @@ Reemplazar la gestión manual de registros por un modelo de clases que centralic
 ```
 LlanquihueTour/
 ├── src/
-│   ├── app/
-│   │   └── Main.java               # Punto de entrada; instancia y muestra todos los objetos
 │   ├── model/
-│   │   ├── Persona.java            # Clase base con atributos comunes (nombre, RUT, teléfono, correo, dirección)
-│   │   ├── Direccion.java          # Clase de composición; representa la dirección física de una persona
-│   │   ├── Rut.java                # Clase de valor; valida y almacena el RUT en formato chileno
-│   │   ├── Cliente.java            # Subclase de Persona; agrega preferencia de viaje
-│   │   ├── Guia.java               # Subclase de Persona; agrega idioma certificado
-│   │   ├── Proveedor.java          # Subclase de Persona; agrega tipo de servicio prestado
-│   │   └── Empleado.java           # Subclase de Persona; agrega cargo dentro de la agencia
-│   └── util/
-│       └── RutInvalidoException.java  # Excepción personalizada para RUT con formato inválido
+│   │   ├── Tour.java               # Clase evaluada: atributos, getters, setters y toString()
+│   ├── data/
+│   │   └── GestorDatos.java        # Lee resources/tours.txt y retorna ArrayList<Tour>
+│   ├── ui/
+│   │   └── Main.java               # Ejecuta lectura, recorrido y filtros de tours
+├── resources/
+│   └── tours.txt                   # Copia del archivo solicitado en la pauta
+├── files/
+│   └── tours.txt                   # Archivo usado por Main, siguiendo la guia PuertoGamesA
 └── README.md
 ```
 
-### Relaciones entre clases
+### Datos del archivo
 
-- **Herencia:** `Cliente`, `Guia`, `Proveedor` y `Empleado` extienden `Persona`.
-- **Composición:** `Persona` contiene un objeto `Direccion` y un objeto `Rut` como atributos.
-- **Excepción personalizada:** `Rut` lanza `RutInvalidoException` si el formato no es válido.
+El archivo `files/tours.txt` contiene los datos que lee el programa. Tambien se mantiene una copia en `resources/tours.txt`, como pide la pauta. Ambos contienen al menos 5 registros con el formato:
+
+```txt
+id;nombre;tipo;duracionHoras;precio
+```
+
+Ejemplo:
+
+```txt
+1;Ruta gastronomica del lago;gastronomico;4;35000
+```
+
+### Funcionalidades implementadas
+
+- Clase `Tour` con 5 atributos, constructores, getters, setters y `toString()`.
+- Paquetes `model`, `data`, `ui` y carpeta `resources`.
+- Lectura de archivo con `BufferedReader`.
+- Separacion de datos con `split(";")`.
+- Creacion de objetos `Tour`.
+- Almacenamiento en `ArrayList<Tour>`.
+- Recorrido de la coleccion completa.
+- Filtro por tipo `gastronomico`.
+- Filtro por precio menor o igual a `$40000`.
 
 ---
 
@@ -52,12 +70,22 @@ LlanquihueTour/
 1. Abrir NetBeans IDE.
 2. Seleccionar **File → Open Project** y navegar hasta la carpeta `LlanquihueTour`.
 3. Hacer clic derecho sobre el proyecto en el panel izquierdo y seleccionar **Build**.
-4. Una vez compilado, seleccionar **Run** (o presionar `F6`) para ejecutar la clase `Main`.
+4. Una vez compilado, seleccionar **Run** (o presionar `F6`) para ejecutar la clase `ui.Main`.
 
+
+### Desde consola
+
+```bash
+ant run
+```
 
 ### Salida esperada
 
-Al ejecutar el programa se imprimirán por consola los datos completos de cada entidad (cliente, guía, proveedor y empleado) con su nombre, RUT, teléfono, correo, dirección y atributo específico del rol.
+Al ejecutar el programa se imprime:
+
+- Catalogo completo de tours cargados desde `resources/tours.txt`.
+- Tours filtrados por tipo `gastronomico`.
+- Tours filtrados por precio menor o igual a `$40000`.
 
 ---
 
@@ -66,3 +94,4 @@ Al ejecutar el programa se imprimirán por consola los datos completos de cada e
 Nicolás Ahumada C.  
 Asignatura: Desarrollo Orientado a Objetos I  
 Institución: Duoc UC
+# LlanquihueTour
