@@ -1,0 +1,6 @@
+1;Ruta gastronomica del lago;gastronomico;4;35000
+2;Paseo lacustre Llanquihue;lacustre;3;42000
+3;Circuito patrimonial Frutillar;cultural;5;38000
+4;Trekking volcan Osorno;aventura;8;65000
+5;Tour fotografico Puerto Varas;cultural;4;30000
+6;Cena y sabores del sur;gastronomico;3;28000

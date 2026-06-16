@@ -83,7 +83,7 @@ ant run
 
 Al ejecutar el programa se imprime:
 
-- Catalogo completo de tours cargados desde `resources/tours.txt`.
+- Catalogo completo de tours cargados desde `files/tours.txt`.
 - Tours filtrados por tipo `gastronomico`.
 - Tours filtrados por precio menor o igual a `$40000`.
 
@@ -94,4 +94,3 @@ Al ejecutar el programa se imprime:
 Nicolás Ahumada C.  
 Asignatura: Desarrollo Orientado a Objetos I  
 Institución: Duoc UC
-# LlanquihueTour
